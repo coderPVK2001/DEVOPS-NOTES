@@ -395,3 +395,38 @@ creation of access key :-
 profile --> security credentials --> create access key (only 2 access keys is limited to one account) 
 Note :- access keys should be created for IAM user only in interview also say this . root user access key is ok for practising locally.
 Access key and secret key will be generated successfully !!
+
+
+++++++++++++++++++++++++++++++++++++++++++++
++++++++++++++++++++++++++++++++++++++++++++
+AWS lec 12 codecommit like github 
+++++++++++++++++++++++++++++++++++++++++++++++++
+
+for user access for code commit create IAM user with policy awscodecommitpoweruser --> as it will have all access 
+while creating u will get url where account id is there and remember userid password 
+
+Steps for using codecommit :- 
+How to Use CodeCommit (Simplified Steps)
+1) Create Repository: Navigate to the CodeCommit service in the AWS console and create a private repository (15:19-16:05).
+2) Setup IAM User: Create an IAM user with 'Power User' permissions; avoid using the root account (12:42-21:43).
+3) Install Git: Ensure Git is installed on your local terminal (23:56-24:39).
+4) Clone Repo: Copy the HTTPS clone URL from the console and use the git clone command on your machine (24:42-25:07).
+5) Sync Code: Use standard Git commands (git add, git commit, git push) to manage your code files (26:45-27:02).
+
+Pros:
+1. Fully Managed Service: AWS manages the Git infrastructure, so we don't need to maintain our own Git servers.
+2. AWS Integration: Easily integrates with AWS services like CodePipeline, CodeBuild and CloudTrail for CI/CD and auditing.
+3. Security: Supports IAM policies to control repository access and uses encryption for data security.
+4. Private Repositories: We can create private Git repositories to securely store application source code.
+5. Scalability: AWS manages the underlying infrastructure, so we don't need to worry about server maintenance or scaling.
+
+Cons:
+1. Limited Third-party Integrations: Compared to GitHub and GitLab, it has fewer built-in integrations with external tools and platforms.
+2. Limited Collaboration Features: It doesn't provide the same rich collaboration experience as GitHub, such as GitHub Discussions, GitHub Sponsors and a large community ecosystem.
+3. Vendor Lock-in: It is tightly integrated with AWS, so organizations using multiple cloud providers may prefer GitHub or GitLab.
+4. Smaller Community: Compared to GitHub, it has fewer community resources, tutorials and publicly available repositories.
+5. Limited Ecosystem: It doesn't offer the same extensive marketplace of third-party apps and extensions as GitHub.
+
+
+
+
