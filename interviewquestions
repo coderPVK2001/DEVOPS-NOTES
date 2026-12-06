@@ -1,0 +1,44 @@
+
+
+Question 1 (warm-up):
+Tell me about yourself and your current project. Keep it to about 60 to 90 seconds.
+-->
+I'm Prajwal, a DevOps Engineer with about 2 years of experience at Clover Infotech. 
+I work on HDFC Bank's XpressForms project, where I built and maintain 7+ Jenkins pipelines for microservices with SonarQube, CxOne and
+Quay image scanning integrated. I manage deployments on OpenShift, and I built ELK dashboards and alerts for 24x7 monitoring. 
+One thing I'm proud of is automating the cluster login refresh, which removed manual re-login during deployments.
+
+Question 2 :- 
+A pod in your OpenShift cluster is in CrashLoopBackOff.
+Walk me through exactly how you would troubleshoot it, step by step, including the commands you'd use.
+--->
+First "oc get pods" to see the status and restart count.
+Then "oc describe pod" and check Events and the last state's exit code.
+"oc logs -f <pod-id> "  --> to see current live logs.
+Then oc logs --previous for the crashed container's logs. 
+From there, the usual causes are missing ConfigMap or Secret values, app errors like bean creation, DB connection strings, resource limits (exit 137), or failing probes.
+I fix config myself and send code issues to the dev team to rebuild the image.
+
+Question 3 :- 
+Explain a VPC with public and private subnets. If you have an EC2 instance in a private subnet, 
+how does it download updates from the internet, and why can't the internet reach it directly?
+-->
+"A VPC is a logically isolated virtual network in AWS where I control the IP range, subnets, routing and security. 
+Say I create a VPC with the CIDR 10.0.0.0/16. I split it into subnets across at least two Availability Zones for high availability.
+
+A public subnet has a route table entry 0.0.0.0/0 → Internet Gateway. 
+Resources there, like a load balancer or a NAT gateway, can talk to the internet in both directions.
+
+A private subnet has no route to the Internet Gateway. 
+Its route table sends 0.0.0.0/0 to a NAT gateway instead. That is where my application instances live.
+
+The NAT gateway sits in the public subnet and has an Elastic IP. 
+When a private instance needs to download an update, the traffic goes: private instance, then NAT gateway, then Internet Gateway, then the internet. 
+The NAT replaces the private IP with its own public IP. The reply comes back to the NAT, which forwards it to the instance. The internet can never start a connection to the private instance, because the instance has no public IP and no inbound route.
+
+For users to reach the app, I put an Application Load Balancer in the public subnet, and it forwards traffic to the instances in the private subnet. 
+I control access with security groups (stateful, at instance level) and NACLs (stateless, at subnet level). 
+The app's security group only allows traffic from the load balancer's security group."
+
+
+
