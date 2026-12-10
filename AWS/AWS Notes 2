@@ -428,5 +428,29 @@ Cons:
 5. Limited Ecosystem: It doesn't offer the same extensive marketplace of third-party apps and extensions as GitHub.
 
 
+++++++++++++++++++++++++++++++++++++++++++++
++++++++++++++++++++++++++++++++++++++++++++
+AWS lec 15 AWS code pipeline 
+++++++++++++++++++++++++++++++++++++++++++++++
 
+codebuild --> 
+source1 primary  :- connect github account 
+source2 environemnt :- like worker nodes we have in jenkins where we do all build process of ci here "codebuild" is service which gets invoked by codepipeline
+so select ubuntu latest image version so it will create a environment for you to build process
+it requires service role as well to run codebuild service
+in IAM go and create new role --> select codebuild servcie and give all permissions. and attach it in codepipeline config
+for new service role attach additional permission also --> AmazonSSMFullAccess (so secrets will be able to fetch from codebuild/codepipeline) 
+
+source 3 :- 
+in this stage u are writing buildspec which is same as jenkinsfile .
+
+Note:- 
+AWS systems manager is where creds should be stored --> search it --> parameter store --> give name and use type of pass as securestring
+Docker username password and url stored here. 
+
+After successfull creation of codebuild and running it we need to integrate it into codepipeline where trigger will happens ...
+
+https://www.youtube.com/watch?v=kOU-7_Sc72U&t=63s
+
+https://github.com/iam-veeramalla/aws-devops-zero-to-hero/tree/main/day-14
 
