@@ -450,7 +450,15 @@ Docker username password and url stored here.
 
 After successfull creation of codebuild and running it we need to integrate it into codepipeline where trigger will happens ...
 
-https://www.youtube.com/watch?v=kOU-7_Sc72U&t=63s
 
-https://github.com/iam-veeramalla/aws-devops-zero-to-hero/tree/main/day-14
++++++++++++++++++++++++++++++
+AWS lec 16 cloudfront 
+++++++++++++++++++++++++++++
 
+whatever u will do log groups gets created and u can create ec2 instnce and metrics will be shown by default in cloudwatch 
+
+u can set alert here with threshold and sns 
+
+in server u can increase load and check the alerts by python script shared in github file. 
+python3 required on ec2 for running script :- 
+http://github.com/iam-veeramalla/aws-devops-zero-to-hero/blob/main/day-16/custom_metrics_demo/cloudwatch_metrics.py
