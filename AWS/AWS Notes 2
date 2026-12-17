@@ -462,3 +462,34 @@ u can set alert here with threshold and sns
 in server u can increase load and check the alerts by python script shared in github file. 
 python3 required on ec2 for running script :- 
 http://github.com/iam-veeramalla/aws-devops-zero-to-hero/blob/main/day-16/custom_metrics_demo/cloudwatch_metrics.py
+
+
++++++++++++++++++++++++++++++
+AWS lec 17 lambda 
+++++++++++++++++++++++++++++
+
+EC2 is server based architecture whereas lambda is serverless architecture
+
+ aws lambda:- 
+- similar to elasticbeanstalk but one advantage here is how much usage your service is doing only that much you have to pay
+- here, it is pay as you use ; for eg: - how much request you get in your server that much billling will be generated
+
+for eg:- 
+if no one visits your website then also beanstalk will charge you on hourly basis but here if no one visits or no requests got hit then no service will get charge.
+
+if u using food delievery app and after selecting the food at checkout stage u are using payment functionality and after that its of no use so instance 
+in which payment was running will be teared down so cost will be saved here.
+
+
+whereas in ec2 u need to manually add the instance and remove the instance .
+refer ss of abhishek ....
+
+Abhishek explains **AWS Lambda** as an **event-driven compute** service that runs your code automatically on demand and tears down the compute once the task finishes (03:10-06:28, 15:29-15:44).
+
+*   **Why It Came Into Existence:** Moving from on-premises servers and EC2 management to Lambda removes manual server provisioning, scaling, and cleanup for short or scheduled tasks like 
+                                    DevOps cost optimization and compliance checks (04:13-04:53, 12:32-16:37).
+*   **Server Architecture (EC2):** You choose instance size, manage IP/subnet/auto-scaling settings, and handle or 
+                                tear down the virtual server yourself (04:25-04:53, 09:48-10:39).
+*   **Serverless Architecture (Lambda):** AWS automatically creates, scales, and removes the underlying compute when triggered by an event, without exposing server or IP management to you (05:18-06:28, 09:23-10:19).
+
+
